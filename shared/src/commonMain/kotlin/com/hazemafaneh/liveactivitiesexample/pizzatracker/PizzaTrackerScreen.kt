@@ -171,9 +171,11 @@ private suspend fun startActivity(
     key: StatusKey,
     onStarted: (DeliveryHandle) -> Unit,
 ) {
-    LiveActivityManager.start(
+    // Keyed by order, so reopening the app updates the activity already on screen.
+    LiveActivityManager.startOrUpdate(
+        key = order.id,
         attributes = DeliveryAttributes(order.id, order.vendor, order.itemHeadline),
-        initialState = stateFor(key),
+        state = stateFor(key),
         config = LiveActivityConfig(
             pushType = PushType.None,
             staleAfter = 1.hours,

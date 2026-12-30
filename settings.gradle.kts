@@ -17,6 +17,10 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        // Until 0.2.0 is on Maven Central, use a local build of the library.
+        mavenLocal {
+            content { includeGroup("io.github.hazemafaneh.liveactivities") }
+        }
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")

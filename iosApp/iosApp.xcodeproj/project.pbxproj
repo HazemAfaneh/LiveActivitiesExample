@@ -217,7 +217,7 @@
 			mainGroup = FCFEFEE7F37E023DB07B67AD;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				71ACFE102FC5F916004E17BC /* XCLocalSwiftPackageReference "../../../kmp-liveactivities/ios-swift-package" */,
+				71ACFE102FC5F916004E17BC /* XCLocalSwiftPackageReference "../../../kmp-liveactivities" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F586ACFF97650A28F0570A99 /* Products */;
@@ -573,9 +573,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		71ACFE102FC5F916004E17BC /* XCLocalSwiftPackageReference "../../../kmp-liveactivities/ios-swift-package" */ = {
+		71ACFE102FC5F916004E17BC /* XCLocalSwiftPackageReference "../../../kmp-liveactivities" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../kmp-liveactivities/ios-swift-package";
+			relativePath = "../../../kmp-liveactivities";
 		};
 /* End XCLocalSwiftPackageReference section */
 
