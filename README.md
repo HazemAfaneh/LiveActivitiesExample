@@ -28,12 +28,7 @@ to logcat / the Xcode console as it arrives.
 
 ## Prerequisites
 
-The library is consumed from **Maven Local**. Republish from the library repo if needed:
-
-```bash
-cd <kmp-liveactivities>
-./gradlew :library:publishToMavenLocal
-```
+The library comes from **Maven Central** (0.2.0 or later).
 
 The companion Swift package lives at `<kmp-liveactivities>/ios-swift-package/`
 (SwiftPM product: `KMPLiveActivities`).
@@ -105,4 +100,4 @@ Live Activity push token: <hex>
 - [ ] iOS: after the Xcode steps above, tapping Start shows a Live Activity on the Lock Screen
       and Dynamic Island; updates change ETA/driver; End dismisses it
 - [x] The APNs push token is printed to logcat / Xcode console after Start
-- [x] Library resolves from `mavenLocal()` on a fresh clone
+- [ ] Library resolves from Maven Central on a fresh clone
