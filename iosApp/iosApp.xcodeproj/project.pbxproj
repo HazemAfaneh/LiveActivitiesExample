@@ -217,7 +217,7 @@
 			mainGroup = FCFEFEE7F37E023DB07B67AD;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				71ACFE102FC5F916004E17BC /* XCLocalSwiftPackageReference "../../../kmp-liveactivities" */,
+				71ACFE102FC5F916004E17BC /* XCRemoteSwiftPackageReference "kmp-live-activities" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F586ACFF97650A28F0570A99 /* Products */;
@@ -572,20 +572,26 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		71ACFE102FC5F916004E17BC /* XCLocalSwiftPackageReference "../../../kmp-liveactivities" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../kmp-liveactivities";
+/* Begin XCRemoteSwiftPackageReference section */
+		71ACFE102FC5F916004E17BC /* XCRemoteSwiftPackageReference "kmp-live-activities" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/HazemAfaneh/kmp-live-activities.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.2.0;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		71ACFE112FC5F916004E17BC /* KMPLiveActivities */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = 71ACFE102FC5F916004E17BC /* XCRemoteSwiftPackageReference "kmp-live-activities" */;
 			productName = KMPLiveActivities;
 		};
 		71ACFE402FC63CC8004E17BC /* KMPLiveActivities */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = 71ACFE102FC5F916004E17BC /* XCRemoteSwiftPackageReference "kmp-live-activities" */;
 			productName = KMPLiveActivities;
 		};
 /* End XCSwiftPackageProductDependency section */
