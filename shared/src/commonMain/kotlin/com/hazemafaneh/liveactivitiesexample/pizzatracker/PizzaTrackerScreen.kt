@@ -30,9 +30,11 @@ import com.hazemafaneh.liveactivitiesexample.DeliveryState
 import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.ActionButton
 import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.DevStatusPanel
 import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.EmptyState
+import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.GeminiEffectToggle
 import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.LockScreenPreview
 import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.OrderCard
 import io.github.hazemafaneh.liveactivities.LiveActivity
+import io.github.hazemafaneh.liveactivities.LiveActivityAndroidConfig
 import io.github.hazemafaneh.liveactivities.LiveActivityConfig
 import io.github.hazemafaneh.liveactivities.LiveActivityManager
 import io.github.hazemafaneh.liveactivities.PushType
@@ -43,7 +45,7 @@ import kotlin.time.Duration.Companion.hours
 import com.hazemafaneh.liveactivitiesexample.DeliveryStatus as SdkStatus
 
 private enum class Section {
-    OrderCard, EmptyState, LockPreview, Action, DevPanel
+    OrderCard, EmptyState, LockPreview, Action, GeminiEffect, DevPanel
 }
 
 private typealias DeliveryHandle = LiveActivity<DeliveryAttributes, DeliveryState>
@@ -56,6 +58,8 @@ fun PizzaTrackerScreen() {
 
     var handle by remember { mutableStateOf<DeliveryHandle?>(null) }
     val scope = rememberCoroutineScope()
+    val geminiEffect = rememberGeminiEffect()
+    val showGeminiEffect = geminiEffect?.value ?: false
 
     LaunchedEffect(Unit) {
         // Pick up the order where it was left if its activity is still on screen.
@@ -65,7 +69,7 @@ fun PizzaTrackerScreen() {
             handle = running
             currentStatus = statusKeyOf(running.state.value.status)
         } else {
-            startActivity(order, currentStatus) { handle = it }
+            startActivity(order, currentStatus, showGeminiEffect) { handle = it }
         }
     }
 
@@ -123,11 +127,26 @@ fun PizzaTrackerScreen() {
                                 hasOrder = true
                                 currentStatus = StatusKey.PREPARING
                                 scope.launch {
-                                    startActivity(order, StatusKey.PREPARING) { handle = it }
+                                    startActivity(order, StatusKey.PREPARING, showGeminiEffect) { handle = it }
                                 }
                             }
                         },
                     )
+
+                    Section.GeminiEffect -> if (geminiEffect != null) {
+                        GeminiEffectToggle(
+                            enabled = showGeminiEffect,
+                            onChange = { enabled ->
+                                geminiEffect.value = enabled
+                                // The same key with a new config changes the notification in place.
+                                if (hasOrder) {
+                                    scope.launch {
+                                        startActivity(order, currentStatus, enabled) { handle = it }
+                                    }
+                                }
+                            },
+                        )
+                    }
 
                     Section.DevPanel -> AnimatedVisibility(
                         visible = hasOrder,
@@ -138,7 +157,7 @@ fun PizzaTrackerScreen() {
                             current = currentStatus,
                             onSelect = { key ->
                                 currentStatus = key
-                                pushStatus(scope, handle, order, key) { handle = it }
+                                pushStatus(scope, handle, order, key, showGeminiEffect) { handle = it }
                             },
                         )
                     }
@@ -158,6 +177,7 @@ private fun pushStatus(
     handle: DeliveryHandle?,
     order: OrderInfo,
     key: StatusKey,
+    showGeminiEffect: Boolean,
     onStarted: (DeliveryHandle) -> Unit,
 ) {
     val state = stateFor(key)
@@ -167,7 +187,7 @@ private fun pushStatus(
         }
     } else {
         scope.launch {
-            startActivity(order, key, onStarted)
+            startActivity(order, key, showGeminiEffect, onStarted)
         }
     }
 }
@@ -175,6 +195,7 @@ private fun pushStatus(
 private suspend fun startActivity(
     order: OrderInfo,
     key: StatusKey,
+    showGeminiEffect: Boolean,
     onStarted: (DeliveryHandle) -> Unit,
 ) {
     // Keyed by order, so reopening the app updates the activity already on screen.
@@ -185,6 +206,8 @@ private suspend fun startActivity(
         config = LiveActivityConfig(
             pushType = PushType.None,
             staleAfter = 1.hours,
+            // Shows the live card and chip on Samsung, always with Gemini's glow and branding.
+            androidConfig = LiveActivityAndroidConfig(showAsGeminiAutomationOnSamsung = showGeminiEffect),
         ),
     )
         .onSuccess {
