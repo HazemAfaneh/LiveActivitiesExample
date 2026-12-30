@@ -100,4 +100,4 @@ Live Activity push token: <hex>
 - [ ] iOS: after the Xcode steps above, tapping Start shows a Live Activity on the Lock Screen
       and Dynamic Island; updates change ETA/driver; End dismisses it
 - [x] The APNs push token is printed to logcat / Xcode console after Start
-- [ ] Library resolves from Maven Central on a fresh clone
+- [x] Library resolves from Maven Central on a fresh clone
