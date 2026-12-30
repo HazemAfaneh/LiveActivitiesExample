@@ -20,6 +20,18 @@ final class LiveActivityKitBridge: LiveActivityBridge {
         controller.onStatusChanged = { activityId, status in
             LiveActivityManager.shared.notifyStatusChanged(activityId: activityId, status: status)
         }
+        controller.onStateChanged = { activityId, json in
+            LiveActivityManager.shared.notifyStateChanged(activityId: activityId, contentStateJson: json)
+        }
+        controller.onActivitiesEnabledChanged = { enabled in
+            LiveActivityManager.shared.notifyActivitiesEnabledChanged(enabled: enabled)
+        }
+        controller.onPushToStartToken = { token in
+            LiveActivityManager.shared.notifyPushToStartToken(token: token)
+        }
+        controller.onActivitiesChanged = {
+            LiveActivityManager.shared.notifyActivitiesChanged()
+        }
     }
 
     func areActivitiesEnabled() -> Bool {
@@ -28,6 +40,7 @@ final class LiveActivityKitBridge: LiveActivityBridge {
 
     func start(
         activityId: String,
+        key: String?,
         attributesTypeName: String,
         attributesJson: String,
         contentStateJson: String,
@@ -36,6 +49,7 @@ final class LiveActivityKitBridge: LiveActivityBridge {
     ) {
         KMPLiveActivityController.shared.start(
             activityId: activityId,
+            key: key,
             attributesTypeName: attributesTypeName,
             attributesJson: attributesJson,
             contentStateJson: contentStateJson,
@@ -58,5 +72,9 @@ final class LiveActivityKitBridge: LiveActivityBridge {
             finalContentStateJson: finalContentStateJson,
             dismissalSeconds: dismissalSeconds
         )
+    }
+
+    func restoreActivities() -> String {
+        KMPLiveActivityController.shared.restoreActivities()
     }
 }

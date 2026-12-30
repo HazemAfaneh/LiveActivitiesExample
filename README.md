@@ -28,15 +28,11 @@ to logcat / the Xcode console as it arrives.
 
 ## Prerequisites
 
-The library is consumed from **Maven Local**. Republish from the library repo if needed:
+The library comes from **Maven Central** (0.2.0 or later).
 
-```bash
-cd <kmp-liveactivities>
-./gradlew :library:publishToMavenLocal
-```
-
-The companion Swift package lives at `<kmp-liveactivities>/ios-swift-package/`
-(SwiftPM product: `KMPLiveActivities`).
+The companion Swift package (SwiftPM product: `KMPLiveActivities`) comes from
+[GitHub](https://github.com/HazemAfaneh/kmp-live-activities). Its version in Xcode must match
+`liveActivities` in `gradle/libs.versions.toml`, so update both together.
 
 ## Running on Android
 
@@ -57,13 +53,10 @@ and body text reflecting the current state. On Android 16+ this uses
 The Kotlin shared framework + Swift sources are in place, but a few things must be wired in
 Xcode by hand (these can't be safely scripted into `project.pbxproj`):
 
-### 1. Add the local Swift package
+### 1. Swift package
 
-Open `iosApp/iosApp.xcodeproj` in Xcode, then:
-
-`File → Add Package Dependencies… → Add Local…` → select
-`<kmp-liveactivities>/ios-swift-package` → add the `KMPLiveActivities` product to the
-**iosApp** target.
+Already set up: the project uses `KMPLiveActivities` 0.2.0 from GitHub, and Xcode downloads it when
+you open the project.
 
 ### 2. Create the Widget Extension target
 
@@ -105,4 +98,4 @@ Live Activity push token: <hex>
 - [ ] iOS: after the Xcode steps above, tapping Start shows a Live Activity on the Lock Screen
       and Dynamic Island; updates change ETA/driver; End dismisses it
 - [x] The APNs push token is printed to logcat / Xcode console after Start
-- [x] Library resolves from `mavenLocal()` on a fresh clone
+- [x] Library resolves from Maven Central on a fresh clone
