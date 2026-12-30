@@ -32,11 +32,11 @@ import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.DevStatusPa
 import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.EmptyState
 import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.LockScreenPreview
 import com.hazemafaneh.liveactivitiesexample.pizzatracker.components.OrderCard
-import io.github.hazemafaneh.liveactivities.DismissalPolicy
 import io.github.hazemafaneh.liveactivities.LiveActivity
 import io.github.hazemafaneh.liveactivities.LiveActivityConfig
 import io.github.hazemafaneh.liveactivities.LiveActivityManager
 import io.github.hazemafaneh.liveactivities.PushType
+import io.github.hazemafaneh.liveactivities.find
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.hours
@@ -58,7 +58,13 @@ fun PizzaTrackerScreen() {
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
-        if (hasOrder && handle == null) {
+        // Pick up the order where it was left if its activity is still on screen.
+        val running = LiveActivityManager.find<DeliveryAttributes, DeliveryState>(order.id)
+        if (running != null) {
+            println("[PizzaTracker] found id=${running.id} status=${running.state.value.status}")
+            handle = running
+            currentStatus = statusKeyOf(running.state.value.status)
+        } else {
             startActivity(order, currentStatus) { handle = it }
         }
     }
@@ -110,7 +116,7 @@ fun PizzaTrackerScreen() {
                                 handle = null
                                 if (h != null) {
                                     scope.launch {
-                                        LiveActivityManager.end(h.id, DismissalPolicy.Immediate)
+                                        h.end()
                                     }
                                 }
                             } else {
@@ -157,7 +163,7 @@ private fun pushStatus(
     val state = stateFor(key)
     if (handle != null) {
         scope.launch {
-            LiveActivityManager.update(handle.id, state)
+            handle.update(state)
         }
     } else {
         scope.launch {
@@ -187,6 +193,9 @@ private suspend fun startActivity(
         }
         .onFailure { println("[PizzaTracker] start FAILED: $it") }
 }
+
+private fun statusKeyOf(sdkStatus: String): StatusKey =
+    StatusKey.entries.firstOrNull { stateFor(it).status == sdkStatus } ?: StatusKey.PREPARING
 
 private fun stateFor(key: StatusKey): DeliveryState {
     val status = statusOf(key)

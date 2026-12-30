@@ -26,6 +26,12 @@ final class LiveActivityKitBridge: LiveActivityBridge {
         controller.onActivitiesEnabledChanged = { enabled in
             LiveActivityManager.shared.notifyActivitiesEnabledChanged(enabled: enabled)
         }
+        controller.onPushToStartToken = { token in
+            LiveActivityManager.shared.notifyPushToStartToken(token: token)
+        }
+        controller.onActivitiesChanged = {
+            LiveActivityManager.shared.notifyActivitiesChanged()
+        }
     }
 
     func areActivitiesEnabled() -> Bool {
